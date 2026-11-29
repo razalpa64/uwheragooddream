@@ -233,6 +233,7 @@
     </div>
     <div class="bg bg--sky">
       <div class="sky__glow"></div>
+      <svg class="sky__moon" viewBox="0 0 130 74"><use href="#moon"/></svg>
       <div class="sky__clouds">
         <span class="cloud cloud--1"></span>
         <span class="cloud cloud--2"></span>
@@ -244,6 +245,10 @@
       <div class="sky__bokeh"></div>
       <span class="sky__leak sky__leak--a"></span>
       <span class="sky__leak sky__leak--b"></span>
+      <svg class="sky__horizon" viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0 110 Q 320 45, 680 95 T 1440 72 L 1440 160 L 0 160 Z" fill="rgba(235, 206, 208, .34)"/>
+        <path d="M0 128 Q 420 75, 860 118 T 1440 102 L 1440 160 L 0 160 Z" fill="rgba(247, 224, 212, .52)"/>
+      </svg>
     </div>
     <div class="bg bg--final"></div>
     <canvas class="rain"></canvas>
@@ -416,29 +421,50 @@
       </div>
     </section>
 
+    <div class="scene-bridge" aria-hidden="true">
+      <span class="scene-bridge__line"></span>
+      <svg class="scene-bridge__star" viewBox="-10 -10 20 20"><use href="#sparkle"/></svg>
+      <span class="scene-bridge__line"></span>
+    </div>
+
     <section class="lifetime" id="lifetime" aria-label="Another lifetime">
-      <div class="lifetime__lines">
-        <p class="lifetime__line lifetime__line--first">Maybe in another lifetime...</p>
-        <p class="lifetime__line">We find each other at the right time.</p>
-        <p class="lifetime__line">No distance.</p>
-        <p class="lifetime__line">No goodbyes.</p>
-        <p class="lifetime__line">No wondering what could have been.</p>
-        <p class="lifetime__line">I get to be yours.</p>
-        <p class="lifetime__line">And you get to be mine.</p>
-        <p class="lifetime__line lifetime__line--last">Just us.</p>
+      <div class="lifetime__card">
+        <svg class="lifetime__crest" viewBox="0 0 150 64" aria-hidden="true"><use href="#two-stars"/></svg>
+        <p class="lifetime__kicker">In another world</p>
+        <div class="lifetime__lines">
+          <p class="lifetime__line lifetime__line--first">Maybe in another lifetime...</p>
+          <p class="lifetime__line">We find each other at the right time.</p>
+          <p class="lifetime__line lifetime__line--quiet">No distance.</p>
+          <p class="lifetime__line lifetime__line--quiet">No goodbyes.</p>
+          <p class="lifetime__line lifetime__line--quiet">No wondering what could have been.</p>
+          <p class="lifetime__line lifetime__line--vow">I get to be yours.</p>
+          <p class="lifetime__line lifetime__line--vow">And you get to be mine.</p>
+          <p class="lifetime__line lifetime__line--last">Just us.</p>
+        </div>
+        <span class="lifetime__seal" aria-hidden="true">
+          <svg viewBox="-12 -12 24 24"><use href="#blossom"/></svg>
+        </span>
       </div>
       <svg class="glide-plane" viewBox="0 0 60 40" aria-hidden="true"><use href="#paper-plane"/></svg>
-      <span class="lifetime__onward" aria-hidden="true"></span>
+      <div class="lifetime__onward" aria-hidden="true">
+        <span class="lifetime__stem"></span>
+        <svg class="lifetime__dot" viewBox="-10 -10 20 20"><use href="#sparkle"/></svg>
+      </div>
     </section>
 
     <section class="final" id="final" aria-label="The end of the letter">
-      <div class="final__halo" aria-hidden="true"></div>
-      <svg class="final__flower" viewBox="0 0 120 230" aria-hidden="true"><use href="#last-flower"/></svg>
-      <p class="final__line final__line--happy">I hope you're happy, Julian.</p>
-      <p class="final__line final__line--forever">Maybe in another lifetime, we get our forever.</p>
-      <p class="final__line final__line--love">I love you.</p>
-      <p class="final__line final__line--sign">Your Razal. <span class="heart-emoji">❤️</span></p>
-      <button type="button" class="final__again" id="reread-letter">Read from the beginning</button>
+      <div class="final__arch">
+        <div class="final__halo" aria-hidden="true"></div>
+        <svg class="final__corner final__corner--l" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#blossom"/></svg>
+        <svg class="final__corner final__corner--r" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#blossom"/></svg>
+        <svg class="final__flower" viewBox="0 0 120 230" aria-hidden="true"><use href="#last-flower"/></svg>
+        <p class="final__line final__line--happy">I hope you're happy, Julian.</p>
+        <p class="final__line final__line--forever">Maybe in another lifetime, we get our forever.</p>
+        <span class="final__rule" aria-hidden="true"></span>
+        <p class="final__line final__line--love">I love you.</p>
+        <p class="final__line final__line--sign">Your Razal. <span class="heart-emoji">❤️</span></p>
+        <button type="button" class="final__again" id="reread-letter">Read from the beginning</button>
+      </div>
     </section>
   </main>
 

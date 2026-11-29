@@ -64,15 +64,16 @@
   function initStars() {
     const sky = $('.sky__stars');
     const spots = [
-      [12, 18, 9], [24, 42, 6], [38, 12, 8], [52, 30, 5], [63, 9, 9],
-      [74, 36, 6], [86, 16, 8], [92, 48, 5], [6, 56, 5], [46, 58, 6],
-      [30, 70, 4], [80, 66, 5],
+      [8, 16, 8], [16, 36, 5], [24, 10, 7], [32, 46, 6], [42, 18, 9],
+      [50, 34, 5], [58, 11, 8], [67, 28, 6], [74, 44, 5], [82, 15, 7],
+      [90, 38, 6], [6, 58, 5], [20, 68, 6], [36, 74, 4], [48, 60, 5],
+      [64, 66, 6], [78, 72, 5], [92, 58, 5],
     ];
     const frag = document.createDocumentFragment();
     spots.forEach(([x, y, s], i) => {
       const star = document.createElement('span');
       star.className = 'star';
-      star.style.cssText = `left:${x}%;top:${y}%;--s:${s}px;--tw:${(-i * 0.7).toFixed(1)}s`;
+      star.style.cssText = `left:${x}%;top:${y}%;--s:${s}px;--tw:${(-i * 0.55).toFixed(1)}s`;
       star.innerHTML = '<svg viewBox="-10 -10 20 20"><use href="#sparkle"/></svg>';
       frag.appendChild(star);
     });
@@ -151,8 +152,8 @@
       const lt = lifetime.getBoundingClientRect();
       const fn = final.getBoundingClientRect();
       let scene = 'letter';
-      if (fn.top < vh * 0.55) scene = 'final';
-      else if (lt.top < vh * 0.6) scene = 'lifetime';
+      if (fn.top < vh * 0.65) scene = 'final';
+      else if (lt.top < vh * 0.72) scene = 'lifetime';
 
       if (body.dataset.scene !== scene) {
         body.dataset.scene = scene;
@@ -167,8 +168,8 @@
         }
       }
 
-      if (!lifetimeStarted && lt.top < vh * 0.78) { lifetimeStarted = true; playLifetime(); }
-      if (!finalStarted && fn.top < vh * 0.78) { finalStarted = true; playFinal(); }
+      if (!lifetimeStarted && lt.top < vh * 0.88) { lifetimeStarted = true; playLifetime(); }
+      if (!finalStarted && fn.top < vh * 0.85) { finalStarted = true; playFinal(); }
     };
     const onScroll = () => {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
