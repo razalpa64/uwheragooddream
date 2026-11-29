@@ -249,14 +249,15 @@
     <canvas class="rain"></canvas>
   </div>
   <div class="petals" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
 
   <!-- ============ 1. Opening ============ -->
   <section class="opening" aria-label="A letter for Julian">
     <div class="opening__inner">
+      <p class="opening__kicker">For you · In the rain</p>
       <p class="opening__name">Julian...</p>
+      <span class="opening__rule" aria-hidden="true"></span>
 
-      <div class="envelope" aria-hidden="true">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
         <div class="env__back"></div>
         <div class="env__letter">
           <span class="env__letter-hello">Julian...</span>
@@ -266,11 +267,15 @@
           <span class="env__side env__side--l"></span>
           <span class="env__side env__side--r"></span>
           <span class="env__bottom"></span>
+          <span class="env__stamp" aria-hidden="true">
+            <svg viewBox="0 0 40 36"><use href="#heart-doodle"/></svg>
+          </span>
         </div>
         <div class="env__flap">
           <span class="env__flap-face env__flap-face--out"></span>
           <span class="env__flap-face env__flap-face--in"></span>
           <span class="env__seal">
+            <span class="env__wax"></span>
             <span class="env__tape"></span>
             <svg class="env__flower" viewBox="0 0 60 86"><use href="#pressed-flower"/></svg>
           </span>
@@ -278,12 +283,16 @@
       </div>
 
       <p class="opening__note">I wrote something for you.</p>
-      <button type="button" class="opening__btn" id="open-letter">Open the letter</button>
+      <button type="button" class="opening__btn" id="open-letter">
+        <span>Open the letter</span>
+        <svg class="opening__btn-icon" viewBox="-10 -10 20 20" aria-hidden="true"><use href="#sparkle"/></svg>
+      </button>
     </div>
   </section>
 
   <!-- ============ 2–4. The letter, the other lifetime, the end ============ -->
   <main class="story" id="story" hidden>
+    <div class="read-progress" aria-hidden="true"><span class="read-progress__bar" id="read-progress"></span></div>
 
     <section class="letter-scene" aria-label="The letter">
       <svg class="table-flower" viewBox="0 0 60 86" aria-hidden="true"><use href="#pressed-flower"/></svg>
@@ -292,12 +301,15 @@
         <span class="paper-under" aria-hidden="true"></span>
 
         <article class="paper" id="letter" tabindex="-1">
+          <span class="paper__frame" aria-hidden="true"></span>
+          <span class="paper__ribbon" aria-hidden="true"></span>
           <svg class="paper__corner paper__corner--tl" viewBox="0 0 170 150" aria-hidden="true"><use href="#sprig"/></svg>
           <svg class="paper__corner paper__corner--br" viewBox="0 0 170 150" aria-hidden="true"><use href="#sprig"/></svg>
           <p class="paper__aside" aria-hidden="true">(I rewrote this so many times)</p>
 
           <div class="letter">
             <p class="letter__hello reveal">Julian...</p>
+            <span class="letter__divider reveal" aria-hidden="true"></span>
 
             <p class="reveal">I don't really know where to start. I guess I've had so much to say to you, and somehow, I never know how to put any of it into words.</p>
 
@@ -420,11 +432,13 @@
     </section>
 
     <section class="final" id="final" aria-label="The end of the letter">
+      <div class="final__halo" aria-hidden="true"></div>
       <svg class="final__flower" viewBox="0 0 120 230" aria-hidden="true"><use href="#last-flower"/></svg>
       <p class="final__line final__line--happy">I hope you're happy, Julian.</p>
       <p class="final__line final__line--forever">Maybe in another lifetime, we get our forever.</p>
       <p class="final__line final__line--love">I love you.</p>
       <p class="final__line final__line--sign">Your Razal. <span class="heart-emoji">❤️</span></p>
+      <button type="button" class="final__again" id="reread-letter">Read from the beginning</button>
     </section>
   </main>
 
